@@ -1,0 +1,484 @@
+
+<!--                                      _                 _      
+ ___  ___  __ _  ___ _ ____   _____ | | ___ _ ____   _(_)_  __
+/ __|/ _ \/ _` |/ _ \ '__\ \ / / _ \| |/ _ \ '__\ \ / / \ \/ / 
+\__ \  __/ (_| |  __/ |   \ V / (_) | |  __/ |   \ V /| |>  <  
+|___/\___|\__, |\___|_|    \_/ \___/|_|\___|_|    \_/ |_/_/\_\
+          |___/                                               
+-->
+<head>
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Segervolervix - News</title>
+  <link rel="icon" href="/segervolervix.gif" type="image/gif">
+  <link rel="shortcut icon" type="image/x-icon" href="/segervolervix.gif" />
+  <meta property="og:type" content="website" />
+  <meta name="Keywords" content="discord, AI, intergrate, chatbot, segervolervix, best ai for discord, free, unlimited" />
+  <meta property="og:title" content="Segervolervix" />
+  <meta property="og:description" content="Explore Segervolervix, the official AI lab for creating advanced Discord AIs, tools, and experiments. Home of the Segervolervix Wiki and Nergeenolix." />
+
+  <style>
+    
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #020d0c;
+      color: #c0ffff;
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; right: 0; bottom: 0; left: 0;
+      background-image:
+        linear-gradient(rgba(0,255,231,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,231,0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 500px;
+      background: radial-gradient(ellipse at center top, rgba(0,255,231,0.12) 0%, transparent 70%);
+      z-index: 0;
+      pointer-events: none;
+    }
+.card .image-row {
+  display: -ms-flexbox;
+      display: flex;
+  -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.card .image-row img {
+  display: block;
+  -ms-flex: 0 1 auto;
+   flex: 0 1 auto;
+  max-width: 100%;
+  max-height: 230px;
+  height: auto;
+  width: auto;
+  border: 1px solid rgba(0,255,231,0.15);
+  margin-top: 0;
+}
+    .scanlines {
+      position: fixed;
+      top: 0; right: 0; bottom: 0; left: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(0,0,0,0.08) 3px,
+        rgba(0,0,0,0.08) 4px
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    header {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 4rem 1rem 3rem;
+      border-bottom: 1px solid rgba(0,255,231,0.2);
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    .lab-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      color: #00b3a4;
+      border: 1px solid #00b3a4;
+      padding: 0.25rem 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    header h1 {
+      font-size: 4.5rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: #00ffe7;
+      animation: pulseGlow 2.5s ease-in-out infinite, fadeInUp 0.8s ease forwards;
+      line-height: 1.1;
+    }
+
+    header h1::after {
+      content: '_';
+      animation: blink 1s step-end infinite;
+      margin-left: 4px;
+    }
+
+    header p {
+      margin-top: 1.2rem;
+      font-size: 1.2rem;
+      color: #6dbfbf;
+      animation: fadeInUp 1.5s ease forwards;
+    }
+
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+    #news {
+      position: relative;
+      z-index: 10;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+      display: block;
+      gap: 2rem;
+    }
+
+    .card {
+      background: rgba(0,255,231,0.04);
+      border: 1px solid rgba(0,255,231,0.15);
+      border-left: 3px solid #00ffe7;
+      padding: 2rem 2.5rem;
+      position: relative;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      border-color: #00ffe7;
+      box-shadow: 0 0 30px rgba(0,255,231,0.1), inset 0 0 30px rgba(0,255,231,0.03);
+    }
+
+    .card::before {
+      content: attr(data-num);
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: rgba(0,255,231,0.25);
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .card h2 {
+      font-size: 2rem;
+      color: #00ffe7;
+      text-shadow: 0 0 5px #00ffe7, 0 0 10px #00ffe7;
+      margin-bottom: 1rem;
+    }
+
+    .card p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #6dbfbf;
+    }
+
+    .card p + p { margin-top: 0.75rem; }
+
+    .features {
+      display: -ms-flexbox;
+      display: flex;
+      -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.2rem;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      border: 1px solid rgba(0,255,231,0.3);
+      color: #00ffe7;
+      padding: 0.3rem 0.8rem;
+      background: rgba(0,255,231,0.05);
+    }
+
+    .btn-row {
+      display: -ms-flexbox;
+      display: flex;
+      -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn {
+      display: -ms-inline-flexbox;
+      display: inline-flex;
+      -ms-flex-align: center;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 1rem 2rem;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-size: 1rem;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-cyan {
+      color: #00ffe7;
+      background: transparent;
+      border: 1px solid #00ffe7;
+      box-shadow: 0 0 15px rgba(0,255,231,0.2);
+    }
+
+    .btn-cyan:hover { box-shadow: 0 0 24px rgba(0,255,231,0.5); }
+
+    .btn-discord {
+      background: #5865F2;
+      color: #fff;
+      border: none;
+      box-shadow: 0 0 15px #5865F2;
+    }
+
+    .btn-discord:hover { box-shadow: 0 0 28px rgba(88,101,242,0.7); }
+
+    .tts-card {
+      display: -ms-flexbox;
+      display: flex;
+      -ms-flex-align: center;
+      align-items: center;
+      gap: 1rem;
+      -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+    }
+
+    .terminal-line {
+      display: -ms-flexbox;
+      display: flex;
+      -ms-flex-align: center;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      color: rgba(0,255,231,0.35);
+      letter-spacing: 0.1em;
+      margin-top: 1.5rem;
+    }
+
+    .terminal-line .prompt { color: #00b3a4; }
+
+    footer {
+      position: relative;
+      z-index: 10;
+      padding: 3rem 1.5rem;
+      border-top: 1px solid rgba(0,255,231,0.15);
+      animation: fadeInUp 1s ease forwards;
+      animation-delay: 1s;
+      animation-fill-mode: forwards;
+    }
+
+    .footer-label {
+      text-align: center;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      color: rgba(0,255,231,0.25);
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+    }
+
+    .footer-links {
+      display: -ms-flexbox;
+      display: flex;
+      -ms-flex-wrap: wrap;
+      flex-wrap: wrap;
+      -ms-flex-pack: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .footer-links a {
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: #6dbfbf;
+      text-decoration: none;
+      background: #5865F2;
+      color: white;
+      padding: 0.6rem 1.2rem;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(88,101,242,0.3);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .footer-links a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 20px rgba(88,101,242,0.6);
+    }
+
+    .footer-copy {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.7rem;
+      color: rgba(0,255,231,0.2);
+      letter-spacing: 0.1em;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        text-shadow:
+          0 0 5px #00ffe7, 0 0 10px #00ffe7,
+          0 0 20px #00ffe7, 0 0 40px #00ffe7, 0 0 80px #00ffe7;
+      }
+      50% {
+        text-shadow:
+          0 0 10px #00ffe7, 0 0 20px #00ffe7,
+          0 0 40px #00ffe7, 0 0 80px #00ffe7, 0 0 120px #00ffe7;
+      }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 1.5rem 1.2rem; }
+      header { padding: 3rem 1rem 2rem; }
+    }
+    #news { display: block; }
+    .card { opacity: 1; transform: none; margin-bottom: 2rem; }
+    .card .image-row img { margin: 0 0.75rem 0.75rem 0; }
+    .footer-links a, .btn-row > *, .features > *, .tts-card > *, .terminal-line > * { margin: 0 0.6rem 0.6rem 0; }
+    @media (max-width: 600px) { header h1 { font-size: 2rem; } }
+  </style>
+
+  <script>
+    if (window.console && console.log) {
+    console.log("                                      _                 _      \n ___  ___  __ _  ___ _ ____   _____ | | ___ _ ____   _(_)_  __\n/ __|/ _ \\/ _` |/ _ \\ '__\\ \\ / / _ \\| |/ _ \\ '__\\ \\ / / \\ \\/ /\n\\__ \\  __/ (_| |  __/ |   \\ V / (_) | |  __/ |   \\ V /| |>  < \n|___/\\___|\\__, |\\___|_|    \\_/ \\___/|_|\\___|_|    \\_/ |_/_/\\_\\\n          |___/                                               \n");
+      console.log("If someone told you to copy/paste something here (console) you have an 11/10 chance you're being scammed.\nPasting anything in here could give attackers access to your accounts or any personal information on any sites.\nUnless you understand exactly what you are doing, close this window and stay safe.");
+    console.log("Also, don't copy anything from network tab, copying as url is okay but anything other then that is a risk");
+    }
+  </script>
+
+  <script type="module">
+    import("./user-script.js");
+  </script>
+</head>
+
+<body>
+  <div class="scanlines"></div>
+
+  <header>
+   <h1>Segervolervix</h1>
+    <p>Find latest news online</p>
+  </header>
+
+  <div id="news" role="main"></div>
+
+  <script>
+    function speakSelectedText() {
+      if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+      var text = window.getSelection().toString().trim();
+      if (!text) return;
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US"; u.rate = 1; u.pitch = 1;
+      window.speechSynthesis.cancel(); window.speechSynthesis.speak(u);
+    }
+    function stopSpeech() { if (window.speechSynthesis) window.speechSynthesis.cancel(); }
+    var PER_PAGE = 10, POLL_MS = 5000;
+    var main = document.getElementById('news');
+    var cards = [], raw = null, page = 1, failed = false, loading = false;
+    var errorBox = el('div', null, 'card visible');
+    errorBox.appendChild(el('p', 'Failed to fetch the latest news, Check your network, If this continues, contact segervolervix@proton.me'));
+    function el(tag, text, cls) {
+      var n = document.createElement(tag);
+      if (text !== undefined && text !== null) n.textContent = text;
+      if (cls) n.className = cls;
+      return n;
+    }
+    function addParagraphs(parent, list) {
+      (list || []).forEach(function(t) { parent.appendChild(el('p', t)); });
+    }
+    function addImages(parent, list) {
+      if (!list || !list.length) return;
+      var row = el('div', null, 'image-row');
+      list.forEach(function(i) {
+        var img = document.createElement('img');
+        img.src = i.src; img.alt = i.alt || ''; row.appendChild(img);
+      });
+      parent.appendChild(row);
+    }
+    function addLinks(parent, list) {
+      (list || []).forEach(function(l) {
+        var a = el('a', l.text); a.href = l.href; a.target = '_blank'; parent.appendChild(a);
+      });
+    }
+    function buildCard(c) {
+      var card = el('div', null, 'card visible');
+      card.setAttribute('data-num', c.num);
+      card.appendChild(el('h2', c.title));
+      addParagraphs(card, c.paragraphs); addImages(card, c.images);
+      (c.sections || []).forEach(function(s) { card.appendChild(el('h2', s.title)); addParagraphs(card, s.paragraphs); });
+      (c.updates || []).forEach(function(u) { card.appendChild(el('h2', u.title)); addParagraphs(card, u.paragraphs); addImages(card, u.images); });
+      addLinks(card, c.links); return card;
+    }
+    function goTo(p) { page = p; render(); window.scrollTo(0, 0); }
+    function render() {
+      var pages = Math.max(1, Math.ceil(cards.length / PER_PAGE));
+      page = Math.max(1, Math.min(page, pages)); main.textContent = '';
+      if (failed) main.appendChild(errorBox);
+      cards.slice((page - 1) * PER_PAGE, page * PER_PAGE).forEach(function(c) { main.appendChild(buildCard(c)); });
+      if (pages > 1) {
+        var pager = el('div', null, 'btn-row');
+        if (page > 1) { var prev = el('button', 'Previous', 'btn btn-cyan'); prev.onclick = function() { goTo(page - 1); }; pager.appendChild(prev); }
+        pager.appendChild(el('span', 'Page ' + page + ' / ' + pages, 'pill'));
+        if (page < pages) { var next = el('button', 'Next', 'btn btn-cyan'); next.onclick = function() { goTo(page + 1); }; pager.appendChild(next); }
+        main.appendChild(pager);
+      }
+    }
+    function fail(e) {
+      loading = false;
+      if (window.console && console.error) console.error('News loading failed:', e);
+      if (!failed) { failed = true; main.insertBefore(errorBox, main.firstChild); }
+    }
+    function load() {
+      if (loading) return;
+      loading = true;
+      try {
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', 'https://segervolervix.com/news.json?_=' + new Date().getTime(), true);
+        xhr.timeout = 15000;
+        xhr.onload = function() {
+          try {
+            if (xhr.status < 200 || xhr.status >= 300) throw new Error('HTTP ' + xhr.status);
+            var text = xhr.responseText, data = JSON.parse(text);
+            failed = false; loading = false;
+            if (errorBox.parentNode) errorBox.parentNode.removeChild(errorBox);
+            if (text !== raw) { raw = text; cards = data.cards || []; render(); }
+          } catch (e) { fail(e); }
+        };
+        xhr.onerror = xhr.ontimeout = xhr.onabort = function() { fail('Network request failed'); };
+        xhr.send(null);
+      } catch (e) { fail(e); }
+    }
+    load(); setInterval(load, POLL_MS);
+  </script>
+</body>
+</html>
+<!--                                      _                 _      
+ ___  ___  __ _  ___ _ ____   _____ | | ___ _ ____   _(_)_  __
+/ __|/ _ \/ _` |/ _ \ '__\ \ / / _ \| |/ _ \ '__\ \ / / \ \/ / 
+\__ \  __/ (_| |  __/ |   \ V / (_) | |  __/ |   \ V /| |>  <  
+|___/\___|\__, |\___|_|    \_/ \___/|_|\___|_|    \_/ |_/_/\_\
+          |___/                                               
+-->
